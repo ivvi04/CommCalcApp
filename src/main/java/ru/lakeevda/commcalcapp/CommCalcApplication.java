@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CommCalcAppApplication {
+public class CommCalcApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(CommCalcAppApplication.class, args);
+        SpringApplication.run(CommCalcApplication.class, args);
     }
 
 }
