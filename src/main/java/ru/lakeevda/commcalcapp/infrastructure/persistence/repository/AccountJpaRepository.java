@@ -17,13 +17,13 @@ public interface AccountJpaRepository extends JpaRepository<AccountEntity, Long>
 
     Optional<AccountEntity> findByAccountNumber(String accountNumber);
 
-    @Query("SELECT b FROM AccountEntity b WHERE b.id = "
-            + "(SELECT a.buildingId FROM AccountEntity a WHERE a.accountNumber = :accountNumber)")
+    @Query("SELECT b FROM AccountEntity b JOIN AccountEntity a ON a.buildingId = b.id "
+            + "WHERE a.accountNumber = :accountNumber AND a.type = 1 AND b.type = 0")
     Optional<AccountEntity> findBuildingByApartmentAccountNumber(
             @Param("accountNumber") String accountNumber);
 
-    @Query("SELECT COUNT(a) FROM AccountEntity a WHERE a.type = :type AND a.buildingId = "
-            + "(SELECT b.id FROM AccountEntity b WHERE b.accountNumber = :buildingAccountNumber)")
+    @Query("SELECT COUNT(a) FROM AccountEntity a JOIN AccountEntity b ON a.buildingId = b.id "
+            + "WHERE b.accountNumber = :buildingAccountNumber AND a.type = :type AND b.type = 0")
     long countByBuildingAccountNumberAndType(
             @Param("buildingAccountNumber") String buildingAccountNumber,
             @Param("type") Integer type);
