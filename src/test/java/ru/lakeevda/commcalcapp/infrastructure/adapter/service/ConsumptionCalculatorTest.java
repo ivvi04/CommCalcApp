@@ -32,12 +32,11 @@ class ConsumptionCalculatorTest {
     @Test
     @DisplayName("Расчёт стоимости индивидуального потребления (Sлиц)")
     void calculatePrivateConsumptionSlice() {
-        // UUID квартир генерируются случайно при инициализации БД
         String accountNumber = findAccountNumberByAddress("ул. Ленина, 1, кв. 1");
         LocalDateTime start = LocalDateTime.parse("2026-10-01T00:00:00");
-        LocalDateTime end = LocalDateTime.parse("2026-10-31T23:59:59");
+        LocalDateTime end = LocalDateTime.parse("2026-11-01T00:00:00");
 
-        BigDecimal result = consumptionCalculator.calculateSlice(accountNumber, start, end);
+        BigDecimal result = consumptionCalculator.calculateCost(accountNumber, start, end);
 
         assertNotNull(result);
         assertTrue(result.compareTo(BigDecimal.ZERO) > 0);
@@ -48,7 +47,7 @@ class ConsumptionCalculatorTest {
     void sumPrivateConsumptionInBuilding() {
         String buildingNumber = findAccountNumberByAddress("ул. Ленина, 1");
         LocalDateTime start = LocalDateTime.parse("2026-10-01T00:00:00");
-        LocalDateTime end = LocalDateTime.parse("2026-10-31T23:59:59");
+        LocalDateTime end = LocalDateTime.parse("2026-11-01T00:00:00");
 
         BigDecimal result = consumptionCalculator.calculateSumSlice(buildingNumber, start, end);
 
@@ -61,9 +60,9 @@ class ConsumptionCalculatorTest {
     void calculateCommonConsumption() {
         String buildingNumber = findAccountNumberByAddress("ул. Ленина, 1");
         LocalDateTime start = LocalDateTime.parse("2026-10-01T00:00:00");
-        LocalDateTime end = LocalDateTime.parse("2026-10-31T23:59:59");
+        LocalDateTime end = LocalDateTime.parse("2026-11-01T00:00:00");
 
-        BigDecimal result = consumptionCalculator.calculateCommon(buildingNumber, start, end);
+        BigDecimal result = consumptionCalculator.calculateCost(buildingNumber, start, end);
 
         assertNotNull(result);
         assertTrue(result.compareTo(BigDecimal.ZERO) > 0);
@@ -73,13 +72,11 @@ class ConsumptionCalculatorTest {
     @DisplayName("Ошибка: лицевой счёт не найден")
     void calculateWithMissingAccount() {
         LocalDateTime start = LocalDateTime.parse("2026-10-01T00:00:00");
-        LocalDateTime end = LocalDateTime.parse("2026-10-31T23:59:59");
+        LocalDateTime end = LocalDateTime.parse("2026-11-01T00:00:00");
 
         assertThrows(Exception.class,
-                () -> consumptionCalculator.calculateSlice("non-existent-uuid-123", start, end));
+                () -> consumptionCalculator.calculateCost("non-existent-uuid-123", start, end));
         assertThrows(Exception.class,
                 () -> consumptionCalculator.calculateSumSlice("non-existent-uuid-123", start, end));
-        assertThrows(Exception.class,
-                () -> consumptionCalculator.calculateCommon("non-existent-uuid-123", start, end));
     }
 }

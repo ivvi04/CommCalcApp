@@ -12,20 +12,14 @@ import java.time.LocalDateTime;
 public interface ConsumptionCalculator {
 
     /**
-     * Рассчитывает стоимость потребления квартиры за период (Слиц).
-     * Вызов SQL-функции calculate_private_consumption по UUID квартиры.
+     * Рассчитывает стоимость потребления квартиры или общедомового счётчика за период (Слиц).
+     * Вызов SQL-функции calculate_consumption по UUID квартиры.
      */
-    BigDecimal calculateSlice(String accountNumber, LocalDateTime start, LocalDateTime end);
+    BigDecimal calculateCost(String accountNumber, LocalDateTime start, LocalDateTime end);
 
     /**
      * Суммирует стоимость потребления всех квартир дома за период (Смкд).
-     * Вызов SQL-функции sum_private_consumption_in_building по UUID дома.
+     * Вызов SQL-функции sum_consumption_in_building по UUID дома.
      */
     BigDecimal calculateSumSlice(String buildingNumber, LocalDateTime start, LocalDateTime end);
-
-    /**
-     * Рассчитывает общую стоимость потребления общедомового счётчика за период (Собщ).
-     * Вызов SQL-функции calculate_common_consumption по UUID дома.
-     */
-    BigDecimal calculateCommon(String buildingUuid, LocalDateTime start, LocalDateTime end);
 }

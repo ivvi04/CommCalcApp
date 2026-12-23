@@ -42,7 +42,7 @@ class CommCalcWebSocketHandlerIT {
     @DisplayName("Успешный расчёт начислений")
     void validRequest() throws Exception {
         String accountNumber = findApartmentNumber();
-        ApartmentRequest request = new ApartmentRequest(accountNumber, "2026-10", "2026-11");
+        ApartmentRequest request = new ApartmentRequest(accountNumber, "2026-10", "2026-10");
 
         String responseJson = sendAndReceive(request);
         BillingResponse response = objectMapper.readValue(responseJson, BillingResponse.class);

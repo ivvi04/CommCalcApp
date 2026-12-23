@@ -8,8 +8,7 @@
     <!-- features -->
 
     <!-- functions -->
-    <include file="/db/changelog/functions/calculate_private_consumption.sql"/>
-    <include file="/db/changelog/functions/sum_private_consumption_in_building.sql"/>
-    <include file="/db/changelog/functions/calculate_common_consumption.sql"/>
+    <include file="/db/changelog/functions/calculate_consumption.sql"/>
+    <include file="/db/changelog/functions/sum_consumption_in_building.sql"/>
 
 </databaseChangeLog>

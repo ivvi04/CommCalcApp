@@ -68,14 +68,18 @@ ru.lakeevda.commcalcapp
 {
   "accountNumber": "UUID лицевого счёта квартиры",
   "startPeriod": "2026-10",
-  "endPeriod": "2026-11"
+  "endPeriod": "2026-10"
 }
 ```
 
 Поля:
 - `accountNumber` — обязательный, UUID квартиры;
-- `startPeriod` — обязательный, формат `yyyy-MM`;
-- `endPeriod` — обязательный, формат `yyyy-MM`.
+- `startPeriod` — обязательный, формат `yyyy-MM`, первый месяц периода включительно;
+- `endPeriod` — обязательный, формат `yyyy-MM`, последний месяц периода включительно.
+
+Период расчёта — полуинтервал `[начало startPeriod, начало месяца после endPeriod)`:
+показания берутся на начало периода включительно (`<=`) и строго до 1-го числа следующего за `endPeriod` месяца (`<`).
+Например, для `2026-10`..`2026-10` расчёт идёт за октябрь: с показания на `2026-10-01 00:00:00` по показание до `2026-11-01 00:00:00`.
 
 ### Успешный ответ
 
@@ -125,9 +129,8 @@ POSTGRES_PASSWORD=change_me
 - UUID квартир при инициализации генерируются случайно (`gen_random_uuid()`), UUID домов фиксированные.
 - Расчётные SQL-функции применяются через Liquibase:
   - `src/main/resources/db/changelog/changelog-master.xml`;
-  - `calculate_private_consumption` — расчёт `Слиц`;
-  - `sum_private_consumption_in_building` — расчёт `Смкд`;
-  - `calculate_common_consumption` — расчёт `Собщ`.
+  - `calculate_consumption` — единый расчёт стоимости потребления по лицевому счёту (квартира или дом: показания × тариф) для `Слиц` и `Собщ`;
+  - `sum_private_consumption_in_building` — расчёт `Смкд` (сумма по квартирам дома через `calculate_consumption`);
 
 ## Запуск
 

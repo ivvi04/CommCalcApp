@@ -1,6 +1,7 @@
 package ru.lakeevda.commcalcapp.infrastructure.websocket;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
@@ -8,7 +9,12 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 import ru.lakeevda.commcalcapp.application.dto.request.ApartmentRequest;
 import ru.lakeevda.commcalcapp.application.dto.response.BillingResponse;
 import ru.lakeevda.commcalcapp.application.dto.response.ErrorResponse;
+import ru.lakeevda.commcalcapp.application.exception.AccountNotApartmentException;
+import ru.lakeevda.commcalcapp.application.exception.AccountNotFoundException;
+import ru.lakeevda.commcalcapp.application.exception.BuildingNotFoundException;
+import ru.lakeevda.commcalcapp.application.exception.InvalidPeriodException;
 import ru.lakeevda.commcalcapp.application.port.in.usecase.BillingUseCase;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;
@@ -24,6 +30,7 @@ import java.util.regex.Pattern;
  */
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class CommCalcWebSocketHandler extends TextWebSocketHandler {
 
     private static final Pattern PERIOD_PATTERN = Pattern.compile("^\\d{4}-\\d{2}$");
@@ -42,15 +49,36 @@ public class CommCalcWebSocketHandler extends TextWebSocketHandler {
     @Override
     protected void handleTextMessage(WebSocketSession session, TextMessage message) throws Exception {
         String payload = message.getPayload();
+        log.debug("Получено сообщение: сессия={}, размер={} байт", session.getId(), payload.length());
         try {
             ApartmentRequest request = objectMapper.readValue(payload, ApartmentRequest.class);
+            log.debug("Запрос десериализован: сессия={}, лицевой счёт={}, период={}..{}",
+                    session.getId(), request.accountNumber(), request.startPeriod(), request.endPeriod());
             validate(request);
 
             BillingResponse response = billingUseCase.calculate(request);
+            log.info("Расчёт выполнен: сессия={}, лицевой счёт={}, сумма={}",
+                    session.getId(), response.accountNumber(), response.totalAmount());
             send(session, response);
         } catch (Exception e) {
-            send(session, new ErrorResponse(resolveMessage(e)));
+            ErrorResponse errorResponse = new ErrorResponse(resolveMessage(e));
+            if (isExpectedError(e)) {
+                log.warn("Запрос отклонён: сессия={}, причина={}", session.getId(), errorResponse.error());
+            } else {
+                log.error("Ошибка обработки запроса на расчёт: сессия={}", session.getId(), e);
+            }
+            send(session, errorResponse);
         }
+    }
+
+    /** Проверяет, относится ли ошибка к ожидаемым (валидация и доменные ограничения). */
+    private boolean isExpectedError(Exception e) {
+        return e instanceof IllegalArgumentException
+                || e instanceof JacksonException
+                || e instanceof InvalidPeriodException
+                || e instanceof AccountNotFoundException
+                || e instanceof AccountNotApartmentException
+                || e instanceof BuildingNotFoundException;
     }
 
     /** Валидирует поля запроса на обязательность и корректность формата периодов. */
@@ -92,5 +120,6 @@ public class CommCalcWebSocketHandler extends TextWebSocketHandler {
     private void send(WebSocketSession session, Object body) throws Exception {
         String json = objectMapper.writeValueAsString(body);
         session.sendMessage(new TextMessage(json));
+        log.debug("Ответ отправлен: сессия={}, размер={} байт", session.getId(), json.length());
     }
 }

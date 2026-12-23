@@ -36,7 +36,7 @@ class BillingUseCaseTest {
         ApartmentRequest request = new ApartmentRequest(
                 accountNumber,
                 "2026-10",
-                "2026-11"
+                "2026-10"
         );
 
         BillingResponse response = billingUseCase.calculate(request);
@@ -46,6 +46,46 @@ class BillingUseCaseTest {
         assertNotNull(response.totalAmount());
         assertEquals(2, response.totalAmount().scale());
         assertTrue(response.totalAmount().compareTo(BigDecimal.ZERO) > 0);
+    }
+
+    @Test
+    @DisplayName("Границы периода: показание на 1-е число следующего месяца не включается (строго <)")
+    void calculateExcludesReadingAtNextMonthBoundary() {
+        String accountNumber = findAccountNumberByAddress("ул. Ленина, 1, кв. 1");
+        Integer accountId = jdbcTemplate.queryForObject(
+                "SELECT \"Ид Лицевого\" FROM testrsch.\"Лицевые Счета\" WHERE \"Адрес\" = ?",
+                Integer.class,
+                "ул. Ленина, 1, кв. 1"
+        );
+
+        BillingResponse octoberBefore = billingUseCase.calculate(
+                new ApartmentRequest(accountNumber, "2026-10", "2026-10"));
+
+        // Показание ровно на границе 2026-11-01 00:00:00 не должно попасть в октябрь
+        jdbcTemplate.update(
+                "INSERT INTO testrsch.\"Показания\" (\"Ид Лицевого\", \"Дата\", \"Показания\") "
+                        + "VALUES (?, ?::timestamp, ?)",
+                accountId,
+                "2026-11-01 00:00:00",
+                new BigDecimal("1100")
+        );
+        try {
+            BillingResponse octoberAfter = billingUseCase.calculate(
+                    new ApartmentRequest(accountNumber, "2026-10", "2026-10"));
+            assertEquals(0, octoberBefore.totalAmount().compareTo(octoberAfter.totalAmount()),
+                    "Показание ровно на эксклюзивной границе конца периода не должно влиять на расчёт");
+
+            // Для периода, включающего ноябрь, это же показание уже учитывается
+            BillingResponse octoberNovember = billingUseCase.calculate(
+                    new ApartmentRequest(accountNumber, "2026-10", "2026-11"));
+            assertTrue(octoberNovember.totalAmount().compareTo(octoberBefore.totalAmount()) > 0);
+        } finally {
+            jdbcTemplate.update(
+                    "DELETE FROM testrsch.\"Показания\" WHERE \"Ид Лицевого\" = ? AND \"Дата\" = ?::timestamp",
+                    accountId,
+                    "2026-11-01 00:00:00"
+            );
+        }
     }
 
     @Test

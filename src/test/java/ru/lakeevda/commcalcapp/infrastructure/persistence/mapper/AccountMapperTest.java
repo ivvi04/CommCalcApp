@@ -13,22 +13,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class AccountMapperTest {
 
     @Test
-    @DisplayName("Маппинг доменной модели в сущность")
-    void mapDomainToEntityApartment() {
-        Account domain = Account.create(
-                AccountNumber.of("123e4567-e89b-12d3-a456-426614174000"),
-                AccountAddress.of("ул. Ленина, 1 кв. 5"),
-                AccountType.APARTMENT
-        );
-
-        AccountEntity entity = AccountMapper.toEntity(domain);
-
-        assertEquals(domain.getNumber().getValue(), entity.getAccountNumber());
-        assertEquals(domain.getAddress().getValue(), entity.getAddress());
-        assertEquals(domain.getType().getCode(), entity.getType());
-    }
-
-    @Test
     @DisplayName("Маппинг сущности в доменную модель")
     void mapEntityToDomain() {
         AccountEntity entity = new AccountEntity();

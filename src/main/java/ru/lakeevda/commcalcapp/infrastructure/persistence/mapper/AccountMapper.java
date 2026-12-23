@@ -30,18 +30,4 @@ public final class AccountMapper {
                 AccountAddress.of(entity.getAddress()),
                 AccountType.fromCode(entity.getType()));
     }
-
-    /**
-     * Преобразует доменную модель в JPA-сущность.
-     *
-     * @param model доменная модель
-     * @return JPA-сущность
-     */
-    public static AccountEntity toEntity(Account model) {
-        AccountEntity entity = new AccountEntity();
-        entity.setAccountNumber(model.getNumber().getValue());
-        entity.setAddress(model.getAddress().getValue());
-        entity.setType(model.getType().getCode());
-        return entity;
-    }
 }
