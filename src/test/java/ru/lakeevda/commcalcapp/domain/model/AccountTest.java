@@ -18,11 +18,12 @@ class AccountTest {
 
         assertEquals("123e4567-e89b-12d3-a456-426614174000", account.getNumber().getValue());
         assertEquals("ул. Ленина, 1 кв. 5", account.getAddress().getValue());
+        assertEquals(AccountType.APARTMENT, account.getType());
         assertTrue(account.isApartment());
     }
 
     @Test
-    @DisplayName("Проверка типа: квартира — isApartment() возвращает true")
+    @DisplayName("Проверка типа: квартира")
     void apartmentIsApartmentCheck() {
         Account account = Account.create(
                 AccountNumber.of("apartment-uuid"),
@@ -34,7 +35,7 @@ class AccountTest {
     }
 
     @Test
-    @DisplayName("Проверка типа: дом — isApartment() возвращает false")
+    @DisplayName("Проверка типа: дом")
     void buildingIsNotApartmentCheck() {
         Account account = Account.create(
                 AccountNumber.of("building-uuid"),
@@ -43,5 +44,19 @@ class AccountTest {
         );
 
         assertFalse(account.isApartment());
+    }
+
+    @Test
+    @DisplayName("Обязательные поля не могут быть null")
+    void createWithNullFields() {
+        AccountNumber number = AccountNumber.of("uuid");
+        AccountAddress address = AccountAddress.of("адрес");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> Account.create(null, address, AccountType.APARTMENT));
+        assertThrows(IllegalArgumentException.class,
+                () -> Account.create(number, null, AccountType.APARTMENT));
+        assertThrows(IllegalArgumentException.class,
+                () -> Account.create(number, address, null));
     }
 }
