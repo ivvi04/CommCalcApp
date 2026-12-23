@@ -22,9 +22,9 @@ class ConsumptionCalculatorTest {
     @Test
     @DisplayName("Расчёт стоимости индивидуального потребления (Sлиц)")
     void calculatePrivateConsumptionSlice() {
-        String accountNumber = "a9c8f5b2-4e3d-4c1a-b8f0-e2d7a3c6b1f5";
-        LocalDateTime start = LocalDateTime.parse("2026-10-01");
-        LocalDateTime end = LocalDateTime.parse("2026-10-31");
+        String accountNumber = "b81d4e02-95c3-4f7a-8e16-2d9a53cb0f41";
+        LocalDateTime start = LocalDateTime.parse("2026-10-01T00:00:00");
+        LocalDateTime end = LocalDateTime.parse("2026-10-31T23:59:59");
 
         BigDecimal result = jdbcTemplate.queryForObject(
                 "SELECT testrsch.calculate_private_consumption(?, ?, ?)",
@@ -42,8 +42,8 @@ class ConsumptionCalculatorTest {
     @DisplayName("Сумма стоимости потребления всех квартир дома")
     void sumPrivateConsumptionInBuilding() {
         String buildingUuid = "3f2a9c14-7b8e-4d51-9a2f-6c0e1d8b4a77";
-        LocalDateTime start = LocalDateTime.parse("2026-10-01");
-        LocalDateTime end = LocalDateTime.parse("2026-10-31");
+        LocalDateTime start = LocalDateTime.parse("2026-10-01T00:00:00");
+        LocalDateTime end = LocalDateTime.parse("2026-10-31T23:59:59");
 
         BigDecimal result = jdbcTemplate.queryForObject(
                 "SELECT testrsch.sum_private_consumption_in_building(?, ?, ?)",
@@ -61,8 +61,8 @@ class ConsumptionCalculatorTest {
     @DisplayName("Расчёт стоимости общедомового потребления")
     void calculateCommonConsumption() {
         String buildingUuid = "3f2a9c14-7b8e-4d51-9a2f-6c0e1d8b4a77";
-        LocalDateTime start = LocalDateTime.parse("2026-10-01");
-        LocalDateTime end = LocalDateTime.parse("2026-10-31");
+        LocalDateTime start = LocalDateTime.parse("2026-10-01T00:00:00");
+        LocalDateTime end = LocalDateTime.parse("2026-10-31T23:59:59");
 
         BigDecimal result = jdbcTemplate.queryForObject(
                 "SELECT testrsch.calculate_common_consumption(?, ?, ?)",

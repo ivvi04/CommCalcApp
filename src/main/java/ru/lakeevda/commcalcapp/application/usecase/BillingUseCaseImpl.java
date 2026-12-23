@@ -64,18 +64,18 @@ public class BillingUseCaseImpl implements BillingUseCase {
         Account apartment = accountRepository.findByAccountNumber(request.accountNumber())
                 .orElseThrow(() -> new AccountNotFoundException(request.accountNumber()));
         if (!apartment.isApartment()) {
-            throw new AccountNotApartmentException(apartment.getAccountNumber());
+            throw new AccountNotApartmentException(apartment.getNumber().getValue());
         }
 
         // UUID общедомового счётчика получаем по UUID квартиры.
         String buildingAccountNumber = accountRepository
-                .findBuildingByApartmentAccountNumber(apartment.getAccountNumber())
-                .map(Account::getAccountNumber)
-                .orElseThrow(() -> new BuildingNotFoundException(apartment.getAccountNumber()));
+                .findBuildingByApartmentAccountNumber(apartment.getNumber().getValue())
+                .map(account ->  account.getNumber().getValue())
+                .orElseThrow(() -> new BuildingNotFoundException(apartment.getNumber().getValue()));
 
         // 1. Слиц — стоимость потребления квартиры за период.
         BigDecimal slice = consumptionCalculator.calculateSlice(
-                apartment.getAccountNumber(), start, end);
+                apartment.getNumber().getValue(), start, end);
 
         // 2. Смкд — сумма стоимостей всех квартир дома за период.
         BigDecimal sumSlice = consumptionCalculator.calculateSumSlice(
@@ -97,7 +97,7 @@ public class BillingUseCaseImpl implements BillingUseCase {
         // 5. Итог = Слиц + РСкв.
         BigDecimal total = slice.add(perApartment).setScale(MONEY_SCALE, RoundingMode.HALF_UP);
 
-        return new BillingResponse(apartment.getAccountNumber(), apartment.getAddress(), total);
+        return new BillingResponse(apartment.getNumber().getValue(), apartment.getAddress().getValue(), total);
     }
 
     /**
@@ -106,7 +106,7 @@ public class BillingUseCaseImpl implements BillingUseCase {
      * @param yearMonth период в формате "yyyy-MM"
      * @return начало периода (первый день месяца)
      */
-    static LocalDateTime parsePeriodStart(String yearMonth) {
+    public static LocalDateTime parsePeriodStart(String yearMonth) {
         try {
             return YearMonth.parse(yearMonth).atDay(1).atStartOfDay();
         } catch (Exception e) {
@@ -120,7 +120,7 @@ public class BillingUseCaseImpl implements BillingUseCase {
      * @param yearMonth период в формате "yyyy-MM"
      * @return конец периода (последний день месяца)
      */
-    static LocalDateTime parsePeriodEnd(String yearMonth) {
+    public static LocalDateTime parsePeriodEnd(String yearMonth) {
         try {
             return YearMonth.parse(yearMonth).atEndOfMonth().atTime(23, 59, 59);
         } catch (Exception e) {

@@ -1,25 +1,22 @@
 package ru.lakeevda.commcalcapp.domain.model;
 
 /**
- * Доменная модель лицевого счёта.
- * Представляет квартиру (ИПУ) или общедомовой счётчик без привязки к инфраструктуре БД.
+ * "Тип Лицевого"
  *
  * @author lakeev-da
  * @since 2026-12-22
  */
 public enum AccountType {
+    BUILDING(0, "Общедомовой счётчик для расчёта общего потребления"),
+    APARTMENT(1, "Квартира с индивидуальным прибором учёта (ИПУ)");
 
-    /** Общедомовой счётчик для расчёта общего потребления. */
-    BUILDING(0),
-
-    /** Квартира с индивидуальным прибором учёта (ИПУ). */
-    APARTMENT(1);
-
-    private final int code;
+    private final Integer code;
+    private final String description;
 
     /** Создаёт тип лицевого счёта с заданным кодом для хранения в БД. */
-    AccountType(int code) {
+    AccountType(Integer code, String description) {
         this.code = code;
+        this.description = description;
     }
 
     /**
@@ -27,7 +24,7 @@ public enum AccountType {
      *
      * @return числовой код типа (0 — дом, 1 — квартира)
      */
-    public int getCode() {
+    public Integer getCode() {
         return code;
     }
 

@@ -17,14 +17,7 @@ import java.math.BigDecimal;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
-@ActiveProfiles("test")
 class BillingUseCaseIntegrationTest {
-
-//    @Container
-//    static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17-alpine")
-//            .withDatabaseName("testdb")
-//            .withUsername("testuser")
-//            .withPassword("testpass");
 
     @Autowired
     private BillingUseCase billingUseCase;
@@ -66,7 +59,7 @@ class BillingUseCaseIntegrationTest {
     @DisplayName("Сценарий: ошибка — UUID дома не найден")
     void calculateBuildingNotFound() {
         ApartmentRequest request = new ApartmentRequest(
-                "non-building-uuid",
+                "b81d4e02-95c3-4f7a-8e16-2d9a53cb0f41",
                 "2026-10",
                 "2026-11"
         );
