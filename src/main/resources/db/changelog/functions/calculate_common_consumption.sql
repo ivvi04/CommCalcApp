@@ -2,7 +2,7 @@
 
 -- changeset lakeev-da:calculate_common_consumption runOnChange:true splitStatements:false
 -- comment: Расчет общего потребления дома по общедомовому счетчику (Собщ). Собщ = (Показание_конца ОД - Показание_начала ОД) × Тариф_ОД.
---          start_reading — последнее показание до/в начало периода; end_reading — первое после конца периода (или последнее до конца с fallback)
+--          start_reading - последнее показание до/в начало периода; end_reading - первое после конца периода (или последнее до конца с fallback)
 CREATE OR REPLACE FUNCTION testrsch.calculate_common_consumption(
     p_building_uuid TEXT,              -- UUID дома (Номер Лицевого общедомового счета)
     p_start_date TIMESTAMP,            -- начало периода
@@ -42,7 +42,7 @@ BEGIN
     ORDER BY p."Дата" ASC
     LIMIT 1;
 
-    -- Если нет начального показания (до начала периода) — ошибка
+    -- Если нет начального показания (до начала периода) - ошибка
     IF start_reading IS NULL THEN
         RAISE EXCEPTION 'Отсутствуют начальные показания общедомового счетчика до или в дату %', p_start_date;
     END IF;

@@ -19,17 +19,16 @@ import java.time.YearMonth;
 /**
  * Реализация сценария расчёта начислений по лицевому счёту за период.
  * Осуществляет оркестровку вызовов портов: Слиц, Смкд, Собщ и распределение общедомовых расходов.
- * Класс не зависит от Spring: бин регистрируется в инфраструктурном слое (UseCaseConfig).
  *
  * @author lakeev-da
  * @since 2026-12-22
  */
 public class BillingUseCaseImpl implements BillingUseCase {
 
-    /** Масштаб денежной суммы — 2 знака после запятой для копеек. */
+    /** Масштаб денежной суммы - 2 знака после запятой для копеек. */
     private static final int MONEY_SCALE = 2;
 
-    /** Масштаб промежуточного деления — 10 знаков для сохранения точности до финального округления. */
+    /** Масштаб промежуточного деления - 10 знаков для сохранения точности до финального округления. */
     private static final int DIVISION_SCALE = 10;
 
     private final AccountRepository accountRepository;
@@ -73,15 +72,15 @@ public class BillingUseCaseImpl implements BillingUseCase {
                 .map(account ->  account.getNumber().getValue())
                 .orElseThrow(() -> new BuildingNotFoundException(apartment.getNumber().getValue()));
 
-        // 1. Слиц — стоимость потребления квартиры за период.
+        // 1. Слиц - стоимость потребления квартиры за период.
         BigDecimal slice = consumptionCalculator.calculateSlice(
                 apartment.getNumber().getValue(), start, end);
 
-        // 2. Смкд — сумма стоимостей всех квартир дома за период.
+        // 2. Смкд - сумма стоимостей всех квартир дома за период.
         BigDecimal sumSlice = consumptionCalculator.calculateSumSlice(
                 buildingAccountNumber, start, end);
 
-        // 3. Собщ — стоимость общедомового потребления за период.
+        // 3. Собщ - стоимость общедомового потребления за период.
         BigDecimal common = consumptionCalculator.calculateCommon(
                 buildingAccountNumber, start, end);
 
@@ -101,7 +100,7 @@ public class BillingUseCaseImpl implements BillingUseCase {
     }
 
     /**
-     * Преобразует строку в формате "yyyy-MM" в LocalDateTime — первый день месяца, 00:00:00.
+     * Преобразует строку в формате "yyyy-MM" в LocalDateTime - первый день месяца, 00:00:00.
      *
      * @param yearMonth период в формате "yyyy-MM"
      * @return начало периода (первый день месяца)
@@ -115,7 +114,7 @@ public class BillingUseCaseImpl implements BillingUseCase {
     }
 
     /**
-     * Преобразует строку в формате "yyyy-MM" в LocalDateTime — последний день месяца, 23:59:59.
+     * Преобразует строку в формате "yyyy-MM" в LocalDateTime - последний день месяца, 23:59:59.
      *
      * @param yearMonth период в формате "yyyy-MM"
      * @return конец периода (последний день месяца)

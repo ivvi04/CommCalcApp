@@ -29,7 +29,7 @@ public class Account {
     /**
      * Проверяет, является ли лицевой счёт квартирой с ИПУ.
      *
-     * @return true если тип лицевого — квартира (APARTMENT), false если дом (BUILDING)
+     * @return true если тип лицевого - квартира (APARTMENT), false если дом (BUILDING)
      */
     public boolean isApartment() {
         return type == AccountType.APARTMENT;

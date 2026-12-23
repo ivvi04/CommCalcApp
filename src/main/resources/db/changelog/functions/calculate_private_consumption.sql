@@ -2,7 +2,7 @@
 
 -- changeset lakeev-da:calculate_private_consumption runOnChange:true splitStatements:false
 -- comment: Расчет потребления квартиры (СЛИЦ). СЛИЦ = (Показание_конца - Показание_начала) × Тариф.
---          start_reading — последнее показание до/в начало периода; end_reading — первое после конца периода (или последнее до конца с fallback)
+--          start_reading - последнее показание до/в начало периода; end_reading - первое после конца периода (или последнее до конца с fallback)
 CREATE OR REPLACE FUNCTION testrsch.calculate_private_consumption(
     p_account_number TEXT,             -- Номер Лицевого (UUID) квартиры
     p_start_date TIMESTAMP,            -- начало периода
@@ -42,7 +42,7 @@ BEGIN
     ORDER BY p."Дата" ASC
     LIMIT 1;
 
-    -- Если нет начального показания (до начала периода) — ошибка
+    -- Если нет начального показания (до начала периода) - ошибка
     IF start_reading IS NULL THEN
         RAISE EXCEPTION 'Отсутствуют начальные показания до или в дату %', p_start_date;
     END IF;

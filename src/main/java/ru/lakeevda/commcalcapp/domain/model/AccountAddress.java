@@ -1,7 +1,7 @@
 package ru.lakeevda.commcalcapp.domain.model;
 
 /**
- * "Адрес" — адрес квартиры или общедомового счётчика.
+ * "Адрес" - адрес квартиры или общедомового счётчика.
  *
  * @author lakeev-da
  * @since 2026-12-23

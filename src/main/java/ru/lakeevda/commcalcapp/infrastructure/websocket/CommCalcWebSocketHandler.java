@@ -62,7 +62,7 @@ public class CommCalcWebSocketHandler extends TextWebSocketHandler {
 
         if (!errors.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Ошибка валидации запроса — " + String.join("; ", errors));
+                    "Ошибка валидации запроса - " + String.join("; ", errors));
         }
     }
 

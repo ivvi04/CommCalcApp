@@ -1,7 +1,7 @@
 package ru.lakeevda.commcalcapp.domain.model;
 
 /**
- * "Номер Лицевого" — уникальный идентификатор лицевого счёта (UUID).
+ * "Номер Лицевого" - уникальный идентификатор лицевого счёта (UUID).
  *
  * @author lakeev-da
  * @since 2026-12-23
