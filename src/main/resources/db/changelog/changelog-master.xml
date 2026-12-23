@@ -5,6 +5,10 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <!-- Baseline migration with all table definitions -->
+    <!-- features -->
+
+    <!-- functions -->
+    <include file="/db/changelog/functions/calculate_consumption.sql"/>
+    <include file="/db/changelog/functions/sum_consumption_in_building.sql"/>
 
 </databaseChangeLog>
