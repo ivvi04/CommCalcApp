@@ -2,9 +2,9 @@ package ru.lakeevda.commcalcapp.infrastructure.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import ru.lakeevda.commcalcapp.application.ports.repository.AccountRepository;
-import ru.lakeevda.commcalcapp.application.ports.service.ConsumptionCalculator;
-import ru.lakeevda.commcalcapp.application.ports.usecase.BillingUseCase;
+import ru.lakeevda.commcalcapp.application.port.out.repository.AccountRepository;
+import ru.lakeevda.commcalcapp.application.port.in.service.ConsumptionCalculator;
+import ru.lakeevda.commcalcapp.application.port.in.usecase.BillingUseCase;
 import ru.lakeevda.commcalcapp.application.usecase.BillingUseCaseImpl;
 
 /**

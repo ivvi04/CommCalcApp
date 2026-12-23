@@ -1,4 +1,4 @@
-package ru.lakeevda.commcalcapp.application.exceptions;
+package ru.lakeevda.commcalcapp.application.exception;
 
 /**
  * Исключение, возникающее при попытке найти лицевой счёт по UUID, который не существует в базе данных.

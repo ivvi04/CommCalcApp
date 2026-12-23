@@ -8,7 +8,7 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 import ru.lakeevda.commcalcapp.application.dto.request.ApartmentRequest;
 import ru.lakeevda.commcalcapp.application.dto.response.BillingResponse;
 import ru.lakeevda.commcalcapp.application.dto.response.ErrorResponse;
-import ru.lakeevda.commcalcapp.application.ports.usecase.BillingUseCase;
+import ru.lakeevda.commcalcapp.application.port.in.usecase.BillingUseCase;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;

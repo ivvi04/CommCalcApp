@@ -3,7 +3,7 @@ package ru.lakeevda.commcalcapp.infrastructure.adapter.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
-import ru.lakeevda.commcalcapp.application.ports.service.ConsumptionCalculator;
+import ru.lakeevda.commcalcapp.application.port.in.service.ConsumptionCalculator;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;

@@ -1,4 +1,4 @@
-package ru.lakeevda.commcalcapp.application.ports.service;
+package ru.lakeevda.commcalcapp.application.port.in.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

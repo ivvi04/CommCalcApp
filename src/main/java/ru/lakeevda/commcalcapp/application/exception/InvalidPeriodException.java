@@ -1,4 +1,4 @@
-package ru.lakeevda.commcalcapp.application.exceptions;
+package ru.lakeevda.commcalcapp.application.exception;
 
 /**
  * Исключение, возникающее при попытке рассчитать начисления за недопустимый период.

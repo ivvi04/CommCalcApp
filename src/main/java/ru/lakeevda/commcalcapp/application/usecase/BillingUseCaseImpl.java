@@ -2,13 +2,13 @@ package ru.lakeevda.commcalcapp.application.usecase;
 
 import ru.lakeevda.commcalcapp.application.dto.request.ApartmentRequest;
 import ru.lakeevda.commcalcapp.application.dto.response.BillingResponse;
-import ru.lakeevda.commcalcapp.application.exceptions.AccountNotFoundException;
-import ru.lakeevda.commcalcapp.application.exceptions.AccountNotApartmentException;
-import ru.lakeevda.commcalcapp.application.exceptions.BuildingNotFoundException;
-import ru.lakeevda.commcalcapp.application.exceptions.InvalidPeriodException;
-import ru.lakeevda.commcalcapp.application.ports.repository.AccountRepository;
-import ru.lakeevda.commcalcapp.application.ports.service.ConsumptionCalculator;
-import ru.lakeevda.commcalcapp.application.ports.usecase.BillingUseCase;
+import ru.lakeevda.commcalcapp.application.exception.AccountNotFoundException;
+import ru.lakeevda.commcalcapp.application.exception.AccountNotApartmentException;
+import ru.lakeevda.commcalcapp.application.exception.BuildingNotFoundException;
+import ru.lakeevda.commcalcapp.application.exception.InvalidPeriodException;
+import ru.lakeevda.commcalcapp.application.port.out.repository.AccountRepository;
+import ru.lakeevda.commcalcapp.application.port.in.service.ConsumptionCalculator;
+import ru.lakeevda.commcalcapp.application.port.in.usecase.BillingUseCase;
 import ru.lakeevda.commcalcapp.domain.model.Account;
 
 import java.math.BigDecimal;

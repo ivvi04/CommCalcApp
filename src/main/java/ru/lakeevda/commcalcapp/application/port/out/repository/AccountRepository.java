@@ -1,4 +1,4 @@
-package ru.lakeevda.commcalcapp.application.ports.repository;
+package ru.lakeevda.commcalcapp.application.port.out.repository;
 
 import ru.lakeevda.commcalcapp.domain.model.Account;
 

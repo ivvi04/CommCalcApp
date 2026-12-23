@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import ru.lakeevda.commcalcapp.domain.model.Account;
 import ru.lakeevda.commcalcapp.domain.model.AccountType;
-import ru.lakeevda.commcalcapp.application.ports.repository.AccountRepository;
+import ru.lakeevda.commcalcapp.application.port.out.repository.AccountRepository;
 import ru.lakeevda.commcalcapp.infrastructure.persistence.mapper.AccountMapper;
 import ru.lakeevda.commcalcapp.infrastructure.persistence.repository.AccountJpaRepository;
 

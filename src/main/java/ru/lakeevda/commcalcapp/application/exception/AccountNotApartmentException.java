@@ -1,4 +1,4 @@
-package ru.lakeevda.commcalcapp.application.exceptions;
+package ru.lakeevda.commcalcapp.application.exception;
 
 /**
  * Исключение, возникающее при попытке использовать UUID дома вместо UUID квартиры с ИПУ.

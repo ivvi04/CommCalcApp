@@ -5,13 +5,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-import org.testcontainers.containers.PostgreSQLContainer;
 
 import ru.lakeevda.commcalcapp.application.dto.request.ApartmentRequest;
-import ru.lakeevda.commcalcapp.application.ports.usecase.BillingUseCase;
+import ru.lakeevda.commcalcapp.application.port.in.usecase.BillingUseCase;
 import ru.lakeevda.commcalcapp.application.dto.response.BillingResponse;
-import ru.lakeevda.commcalcapp.application.exceptions.AccountNotFoundException;
-import ru.lakeevda.commcalcapp.application.exceptions.BuildingNotFoundException;
+import ru.lakeevda.commcalcapp.application.exception.AccountNotFoundException;
+import ru.lakeevda.commcalcapp.application.exception.BuildingNotFoundException;
 
 import java.math.BigDecimal;
 

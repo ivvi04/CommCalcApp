@@ -1,4 +1,4 @@
-package ru.lakeevda.commcalcapp.application.ports.usecase;
+package ru.lakeevda.commcalcapp.application.port.in.usecase;
 
 import ru.lakeevda.commcalcapp.application.dto.request.ApartmentRequest;
 import ru.lakeevda.commcalcapp.application.dto.response.BillingResponse;
